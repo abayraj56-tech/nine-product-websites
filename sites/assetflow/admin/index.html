@@ -3,27 +3,45 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>AssetFlow Admin — Preview</title>
+<title>AssetFlow Admin</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--side:#101b2d;--panel:#142238;--line:#293c56;--text:#f3f7fc;--muted:#a5b4c8;--mint:#78e3c2;--amber:#f2c879;--red:#ff8d8d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit}.layout{min-height:100vh;display:grid;grid-template-columns:240px 1fr}.side{background:var(--side);border-right:1px solid var(--line);padding:24px 16px}.logo{font-size:19px;font-weight:850;letter-spacing:.06em;padding:4px 10px 28px}.logo span{color:var(--mint)}.navlabel{color:#7f91a9;text-transform:uppercase;font-size:10px;letter-spacing:.13em;padding:14px 10px 7px}.nav a{display:block;padding:10px;border-radius:9px;color:var(--muted);text-decoration:none;margin:2px 0}.nav a.active{background:#1b3447;color:var(--mint)}.sidefoot{margin-top:40px;border-top:1px solid var(--line);padding:16px 10px;color:var(--muted);font-size:12px}.main{min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.tag{border:1px solid #806b3e;color:var(--amber);padding:5px 9px;border-radius:99px;font-size:11px}.content{max-width:1200px;margin:auto;padding:30px}.crumb{color:var(--muted);font-size:12px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:10px 0 24px}.head h1{margin:0;font-size:30px;letter-spacing:-.04em}.head p{margin:5px 0;color:var(--muted)}.btn{border:1px solid var(--line);background:#1a2b42;color:var(--text);border-radius:9px;padding:9px 13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.metric{font-size:28px;font-weight:750;margin:7px 0}.muted{color:var(--muted)}.positive{color:var(--mint)}.section{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:16px}.card h2{font-size:15px;margin:0 0 14px}.barrow{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);gap:10px}.status{font-size:11px;padding:4px 8px;border-radius:99px;background:#25364c;color:var(--muted)}.status.warn{color:var(--amber);background:#3a3020}.status.ok{color:var(--mint);background:#18382f}.notice{margin-top:18px;border:1px solid #806b3e;background:#292313;color:#f3dba4;border-radius:11px;padding:13px;font-size:12px}.mobile{display:none}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:none}.mobile{display:inline}.top{padding:0 17px}.content{padding:22px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{grid-template-columns:1fr}.head{flex-direction:column}}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:23px}}
+:root{color-scheme:dark;--bg:#0b1220;--side:#101b2d;--panel:#142238;--line:#293c56;--text:#f3f7fc;--muted:#a5b4c8;--mint:#78e3c2;--amber:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.layout{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.side{background:var(--side);border-right:1px solid var(--line);padding:23px 15px}.logo{font-size:19px;font-weight:850;letter-spacing:.05em;padding:4px 10px 27px}.logo span{color:var(--mint)}.group{color:#7f91a9;text-transform:uppercase;font-size:10px;letter-spacing:.13em;padding:13px 10px 6px}.nav a{display:block;padding:10px;border-radius:8px;color:var(--muted);margin:2px 0}.nav a.active{background:#1b3447;color:var(--mint)}.foot{border-top:1px solid var(--line);margin-top:30px;padding:15px 10px;color:var(--muted);font-size:12px}.main{min-width:0}.top{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.tag{border:1px solid #806b3e;color:var(--amber);padding:5px 9px;border-radius:99px;font-size:11px}.content{max-width:1150px;margin:auto;padding:30px}.muted{color:var(--muted)}h1{font-size:30px;letter-spacing:-.04em;margin:8px 0 4px}.intro{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.metric{font-size:27px;font-weight:750;margin:8px 0}.label{color:var(--muted);font-size:13px}.panel{margin-top:15px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}.notice{margin-top:16px;border:1px solid #806b3e;background:#292313;color:#f3dba4;border-radius:10px;padding:13px;font-size:12px}.error{color:#ffc1a4}.small{font-size:12px}.mobile{display:none}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{display:none}.mobile{display:inline}.top{padding:0 16px}.content{padding:22px 15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.metric{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="layout">
-<aside class="side"><div class="logo">ASSET<span>FLOW</span></div><div class="navlabel">Workspace</div><nav class="nav"><a class="active" href="#overview">Overview</a><a href="#assets">Assets</a><a href="#inspections">Inspections</a><a href="#maintenance">Work orders</a><a href="#team">People & roles</a><a href="#locations">Locations</a><div class="navlabel">Administration</div><a href="#organisation">Organisation settings</a><a href="#audit">Audit log</a><a href="#integrations">Integrations</a><a href="#billing">Plan & billing</a></nav><div class="sidefoot">Administrator workspace<br>Preview interface · v0.1</div></aside>
-<main class="main"><header class="top"><span class="mobile"><strong>ASSETFLOW</strong></span><span class="muted">Administration / Overview</span><span class="tag">DEMO PREVIEW</span></header>
-<div class="content" id="overview"><div class="crumb">WORKSPACE OVERVIEW</div><div class="head"><div><h1>Administrator dashboard</h1><p>Manage your organisation's assets, people and maintenance operations.</p></div><button class="btn" type="button" onclick="alert('Preview only: secure sign-in and live data are not connected yet.')">＋ Add asset</button></div>
+<aside class="side"><div class="logo">ASSET<span>FLOW</span></div><div class="group">Workspace</div><nav class="nav"><a class="active" href="#overview">Overview</a><a href="/assets/">Assets</a><a href="/inspections/">Inspections</a><a href="/work-orders/">Work orders</a><a href="/team/">People & roles</a><a href="/locations/">Locations</a><div class="group">Administration</div><a href="/settings/">Organisation settings</a><a href="/audit/">Audit log</a><a href="/integrations/">Integrations</a><a href="/billing/">Plan & billing</a></nav><div class="foot">Administrator workspace<br>Foundation build · v0.2</div></aside>
+<main class="main"><header class="top"><span class="mobile"><strong>ASSETFLOW</strong></span><span class="muted">Administration / Overview</span><span class="tag">FOUNDATION</span></header>
+<div class="content" id="overview"><div class="small muted">WORKSPACE OVERVIEW</div><h1>Administrator dashboard</h1><p class="intro">Operational overview for your selected organisation.</p>
 <div class="grid">
-<div class="card"><div class="muted">Registered assets</div><div class="metric">248</div><div class="positive">Demo figure · all locations</div></div>
-<div class="card"><div class="muted">Inspections due</div><div class="metric">16</div><div class="muted">Demo figure · next 7 days</div></div>
-<div class="card"><div class="muted">Open work orders</div><div class="metric">12</div><div class="muted">Demo figure · all priorities</div></div>
-<div class="card"><div class="muted">Team members</div><div class="metric">34</div><div class="muted">Demo figure · active users</div></div>
+<section class="card"><div class="label">Registered assets</div><div class="metric" id="assets">—</div><div class="small muted">Live organisation data</div></section>
+<section class="card"><div class="label">Inspections in progress</div><div class="metric" id="inspections">—</div><div class="small muted">Live organisation data</div></section>
+<section class="card"><div class="label">Open work orders</div><div class="metric" id="orders">—</div><div class="small muted">Live organisation data</div></section>
+<section class="card"><div class="label">Active team members</div><div class="metric" id="members">—</div><div class="small muted">Live organisation data</div></section>
 </div>
-<div class="section"><section class="card"><h2>Recent operational activity</h2><div class="barrow"><span>Inspection submitted · Floor scrubber A-104</span><span class="status ok">Passed</span></div><div class="barrow"><span>Fault reported · Pump room P-022</span><span class="status warn">Needs review</span></div><div class="barrow"><span>Work order updated · Lift L-008</span><span class="status">In progress</span></div><div class="barrow"><span>New asset registered · Generator G-031</span><span class="status">Recorded</span></div></section>
-<section class="card"><h2>Administration shortcuts</h2><div class="barrow"><span>Manage users and role permissions</span><span class="muted">→</span></div><div class="barrow"><span>Configure inspection templates</span><span class="muted">→</span></div><div class="barrow"><span>Manage sites and locations</span><span class="muted">→</span></div><div class="barrow"><span>Review audit events</span><span class="muted">→</span></div></section></div>
-<div class="notice"><strong>Preview only — not connected to live operations.</strong> The figures above are illustrative sample data. This page has no authentication, database connection, permissions enforcement or working administration actions. Do not enter real customer or operational information. Secure login and server-enforced administrator permissions must be implemented before this panel is exposed to customers.</div>
+<section class="panel"><strong>Workspace connection</strong><p id="connection" class="muted">Checking API configuration…</p><p id="role" class="small muted"></p></section>
+<div class="notice"><strong>Development foundation.</strong> This dashboard contains no sample customer figures. It loads its summary from the tenant-scoped API. Sign-in, session verification and final permission policy must be supplied and tested before customer use. Until the trusted identity service and D1 database are configured, the API intentionally refuses access.</div>
 </div></main></div>
+<script>
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const organisation=params.get("org");
+ const status=document.getElementById("connection");
+ if(!organisation){status.textContent="Organisation not selected. Add ?org=your-organisation-slug after your identity and organisation selector is implemented.";return;}
+ try{
+  const response=await fetch("/api/admin/summary",{headers:{"X-AssetFlow-Organisation":organisation},credentials:"same-origin"});
+  const result=await response.json();
+  if(!response.ok){status.className="error";status.textContent=(result.error&&result.error.message)||"The API is not ready.";return;}
+  document.getElementById("assets").textContent=result.data.assets;
+  document.getElementById("inspections").textContent=result.data.inspectionsInProgress;
+  document.getElementById("orders").textContent=result.data.openWorkOrders;
+  document.getElementById("members").textContent=result.data.activeMembers;
+  document.getElementById("role").textContent="Signed-in role: "+result.data.role;
+  status.textContent="Connected to "+result.data.organisation;
+ }catch{status.className="error";status.textContent="API unavailable. Check the Cloudflare Functions deployment and bindings.";}
+})();
+</script>
 </body></html>
