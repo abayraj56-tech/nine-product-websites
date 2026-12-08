@@ -1,51 +1,65 @@
-# AssetFlow — commercial application build plan
+# AssetFlow — commercial application foundation
 
-## Current state
+## Scope and branch safety
 
-The public site in this folder is a product preview. The application backend is not yet production-ready. This branch is isolated as `assetflow-application`; it does not change the live `main` branch.
+This implementation is on the isolated `assetflow-application` branch. The live `main` branch and portfolio landing page are not changed. Merge only after review and tests.
 
-## Target architecture
+## Architecture
 
-- Cloudflare-hosted web interface.
-- Server-side API with authentication and authorisation.
-- Cloudflare D1 for relational business records.
-- Cloudflare R2 for inspection evidence and attachments.
-- Optional AI provider behind a server-side adapter; normal workflows must continue without AI.
-- Tenant isolation: every business record belongs to an organisation, and the server derives tenant membership from a verified session.
-- Audit trail for important create/update/delete and workflow actions.
+- Static web UI served by Cloudflare Pages.
+- Pages Functions API under `functions/api`.
+- D1 relational store with tenant-aware records and integrity triggers.
+- R2 private object storage planned for evidence uploads.
+- Dedicated identity service connected through a Cloudflare Worker service binding.
+- Optional AI adapter; normal workflows must remain usable when AI is disabled.
 
-Cloudflare currently recommends Workers for new full-stack applications. Pages can still host the static interface and Pages Functions with supported bindings, but the API/runtime choice must be confirmed before production deployment.
+## Implemented foundation in this branch
 
-## Stages
+- Initial D1 schema for organisations, users, memberships, locations, categories, assets, inspections, inspection questions/responses, work orders, events, evidence metadata, audit log and notification outbox/preferences.
+- Additional D1 triggers to prevent cross-organisation references for key relationships.
+- Shared JSON/error/request parsing helpers with request-size limits and safe response headers.
+- Fail-closed identity integration seam. No business API is accessible until D1 and the trusted identity service are configured.
+- Tenant membership resolution from verified identity provider + subject, with organisation membership checked in D1.
+- Tenant-scoped asset list/create API; server-generated opaque QR token; audit event written with asset creation.
+- Tenant-scoped administrator summary endpoint.
+- Administrator dashboard preview reads from the API and displays no fabricated sample customer data.
+- API and Cloudflare environment integration documentation.
 
-1. Foundation: schema, environment configuration, health checks, threat model, data retention and backup plan.
-2. Identity: external identity provider, verified sessions, organisation onboarding, invitations, MFA support, role-based access.
-3. Asset register: categories, locations, asset lifecycle, QR tokens, printable labels, import/export.
-4. Inspections: versioned templates, required questions, offline draft queue, evidence uploads, submit/review workflow.
-5. Maintenance: fault reports, triage, priorities, assignments, due dates, work orders, repair history.
-6. Operations: recurring schedules, notifications, escalation rules and in-app inbox.
-7. Reporting: dashboards, CSV/PDF exports, audit history, SLA and maintenance-cost reporting.
-8. AI: optional assistant for summarisation, trend detection and drafting; no AI authority to mark safety checks as passed or close work orders.
-9. Production hardening: tenant-isolation tests, authorisation tests, rate limits, CSRF protections, secure headers, upload validation, malware scanning strategy, backup/restore test, privacy notices, terms, support and incident response.
+## Authentication and authorisation hand-off
 
-## Cloudflare resources required
+The application intentionally does not implement the identity provider or full authorisation system. The owner will supply those parts. The integration contract is in `API-CONTRACT.md`.
 
-- D1 database binding named `ASSETFLOW_DB`.
-- R2 bucket binding named `ASSETFLOW_FILES` for evidence objects.
-- Secrets for the selected identity provider and email delivery provider, added only through Cloudflare Secrets (never committed to Git).
-- A production identity provider and transactional email service selected before enabling customer registration.
+Bind a trusted Cloudflare Worker service as `ASSETFLOW_IDENTITY`. It must validate credentials and return only a verified `provider` and immutable `subject`. Do not trust identity or role headers supplied by the browser. The app maps that identity to a local user and checks active organisation membership in D1. Extend the minimal role checks into a documented permission matrix and test every route.
 
-## Security rules
+## Cloudflare Pages configuration
 
-- Do not store plaintext passwords.
-- Do not trust tenant IDs, user IDs or roles sent by the browser.
-- Enforce tenant membership and role permissions on every API request.
-- Use prepared SQL statements and strict input validation.
-- Keep uploaded files private; use short-lived authorised access.
-- Avoid storing unnecessary personal data; define retention and deletion procedures.
-- Keep secrets out of source control and logs.
-- AI is optional and must not make safety-critical decisions.
+For the dedicated AssetFlow Pages project:
+- Root directory: `sites/assetflow`
+- Build command: blank
+- Build output directory: `.`
 
-## Deployment notes
+This is important: the `functions/` folder must be at the Pages project root to be discovered. A repository-root project with output directory `sites/assetflow` serves the static files but does not discover the nested Pages Functions directory. Do not change the separate portfolio Pages project.
 
-The Pages Functions `functions/` directory must be at the root of the Pages project. For this subdirectory project, configure the AssetFlow Pages project with root directory `sites/assetflow` and output directory `.`. Add D1 and R2 bindings in Cloudflare and redeploy. Do not change the main portfolio project.
+## Required Cloudflare resources
+
+- D1 database binding: `ASSETFLOW_DB`
+- Worker service binding: `ASSETFLOW_IDENTITY`
+- Later: private R2 bucket binding `ASSETFLOW_FILES`
+
+Apply migrations in order. Keep preview and production data separate. Add secrets only in Cloudflare's secret manager; never commit credentials.
+
+## Remaining build stages
+
+1. Owner-provided identity provider, sessions, recovery, MFA and authorisation policy.
+2. Organisation onboarding, invitations, user management and permission administration.
+3. Complete asset lifecycle, QR label printing, bulk import/export and locations.
+4. Versioned inspection templates, mobile workflows, offline drafts and evidence uploads.
+5. Fault intake, work-order lifecycle, assignment, scheduling and repair history.
+6. Notifications, escalation policies and in-app inbox.
+7. Reporting, exports, audit views, retention and customer support tools.
+8. Optional AI assistant with human review; AI cannot pass safety inspections or close safety-critical actions.
+9. Automated tests, threat modelling, tenant-isolation tests, security review, backup/restore drills and production readiness review.
+
+## Production release gate
+
+Do not onboard real customer data until authentication and authorisation are implemented and independently tested; CSRF/origin controls, rate limiting, secure uploads, retention/deletion, backup/restore, privacy terms and incident response are also in place.
